@@ -1,69 +1,45 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      <h1>Free energy tools that run in your browser</h1>
+      <p className="lead">
+        Three small tools built from three open studies. Open your own file or try the example data. All the
+        calculations happen on your device: nothing you open here is uploaded.
+      </p>
+      <div className="grid3" style={{ marginTop: 28 }}>
+        <Link href="/household" className="card toolcard">
+          <h2>Household: spot unusual days</h2>
+          <p className="muted">
+            Open your smart-meter export. See what each day was expected to use, the usual range, and which days were
+            unusually high or low, in kWh and in money.
           </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+          <span className="go">Open the household tool →</span>
+        </Link>
+        <Link href="/solar" className="card toolcard">
+          <h2>Solar + battery for load-shedding</h2>
+          <p className="muted">
+            For homes in Pakistan: compare a UPS, solar, and solar with a battery on your feeder&apos;s real
+            load-shedding schedule. Bill, outage hours covered, and payback. In English and Urdu.
+          </p>
+          <span className="go">Open the solar tool →</span>
+        </Link>
+        <Link href="/meter" className="card toolcard">
+          <h2>Meter check: find bad readings</h2>
+          <p className="muted">
+            Open hourly readings from a building meter. Find zeros, frozen values, spikes and hours far from normal,
+            each with a plain reason and what to check first.
+          </p>
+          <span className="go">Open the meter check →</span>
+        </Link>
+      </div>
+      <h2>Why trust these numbers?</h2>
+      <p>
+        Each tool uses the same calculations as a study whose code and results are public, and automatic tests check
+        that the website gives the same answers as the study. Each page says what the tool can and cannot tell you.{" "}
+        <Link href="/about">Read how each tool works</Link>.
+      </p>
+    </>
   );
 }

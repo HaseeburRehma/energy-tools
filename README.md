@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Energy tools
 
-## Getting Started
+Three free tools that run entirely in the browser. Nothing a user opens is uploaded: there is no server code, and the
+Content-Security-Policy (`connect-src 'self'`) stops the page from sending data anywhere except fetching its own example files.
 
-First, run the development server:
+| Tool | What it does | Based on |
+|---|---|---|
+| **Household** (`/household`) | Daily use from a smart-meter export, the expected value (7-day average), a 90% range learned from the home's own earlier errors, unusual days with a sub-meter explanation, costs if a price is given | [household-energy-forecast @ 99866df](https://github.com/HaseeburRehma/household-energy-forecast/tree/99866df23e8604102bd8e6e0b8b9ff59ad9c9a1e) |
+| **Solar + battery** (`/solar`) | For homes in Pakistan under load-shedding: UPS vs solar vs solar + battery on a feeder's IESCO schedule; IESCO A-1 bill, outage cover, payback, 25-year NPV; your own size; English and Urdu | [solar-battery-sizing @ 858cb9a](https://github.com/HaseeburRehma/solar-battery-sizing/tree/858cb9a85b52dc4cedbc4c74e5cf518d220c372d) |
+| **Meter check** (`/meter`) | Hourly meter readings: negative, zero runs, frozen values, spikes, hours and days far from the previous 8 weeks; one plain sentence per flagged stretch, what to check first, clock-change hint | [meter-data-quality @ 523c836](https://github.com/HaseeburRehma/meter-data-quality/tree/523c8364b05c9f0a7f1c203903ebb892c183b7d7) |
+
+## Same answers as the studies
+
+`tests/` checks the TypeScript ports against reference results exported from the Python studies (`tests/fixtures/`):
+
+- **Solar:** outage cover, bill, price and days unserved for all 8 set-ups × 4 schedules × 2 weather years, plus a 9-size sizing grid (flat tariff). Exact to the rupee.
+- **Household:** the 7-day average and same-day-last-week forecasts on the study's 291 test days, and its average errors (4.36 and 5.91 kWh a day).
+- **Meter:** the four rules flag exactly the same hours as the study on three real meters (2017).
+
+Intentional differences, stated on the tool pages:
+- Meter: "far from expected" compares each hour with the previous 8 weeks (median of the same weekday-hour, typical miss from the same 8 weeks), not with a fixed profile from the year before, because a building's level can change for good. The rule settings are the study's frozen hybrid ones (zero 1 h, frozen 12 h, spike 8×).
+- Meter: when a specific rule fires in a stretch, it names the stretch (the 24-hour check also lights up the hours around a fault).
+- Household: the range is recalibrated every day from all earlier days (online split-conformal) instead of once on a calibration year.
+
+## Run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm test          # unit and parity tests (vitest)
+npm run dev       # http://localhost:3000
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The `scripts/export_*.py` files rebuild `public/data/` and `tests/fixtures/` from the three study folders next to this one
+(run each with that study's Python environment; see the docstrings).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Static pages plus static JSON, no environment variables. On Vercel: import the GitHub repository, framework Next.js, defaults.
 
-## Learn More
+## Data and licences
 
-To learn more about Next.js, take a look at the following resources:
+- Code: MIT (see `LICENSE`).
+- `public/data/household_demo.json`: daily totals from the UCI "Individual household electric power consumption" dataset (Hebrail & Berard), CC BY 4.0.
+- `public/data/meter_demo.json`: three meters from Building Data Genome 2 (Miller et al., 2020), CC BY 4.0.
+- `public/data/solar/pv_*.json`: PVGIS © European Union, 2001–2026 (JRC), ERA5; reuse allowed with attribution.
+- `public/data/solar/feeders.json`: IESCO's published load-shedding schedule for Rawalpindi City & Cantt (Nov 2026).
+- `public/data/solar/defaults.json`: example household and the study's sourced prices and IESCO A-1 tariff (S.R.O. 279(I)/2026).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Limits
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Decision aids, not advice. Household and meter flags are reasons to look, not proof. Solar prices and tariffs change quickly.
+The Urdu text is a first draft; the English text is authoritative.
 
-## Deploy on Vercel
+## Authorship
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Haseeb Ur Rehman, with help from an AI assistant (Claude) for code and writing.
