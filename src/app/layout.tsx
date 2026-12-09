@@ -10,9 +10,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#1e1e1c" },
+    { media: "(prefers-color-scheme: dark)", color: "#1b1d21" },
   ],
 };
 
@@ -20,13 +23,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en">
       <body>
+        <a className="skip" href="#main">Skip to content</a>
         <header className="site">
           <div className="wrap">
-            <Link className="brand" href="/">Energy tools</Link>
+            <Link className="brand" href="/">
+              <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+                <rect x="1" y="1" width="24" height="24" rx="7" fill="var(--blue)" />
+                <path d="M5 17 9 12l3 3 4-7 5 6" fill="none" stroke="var(--on-accent)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              Energy tools
+            </Link>
             <Nav />
           </div>
         </header>
-        <main>
+        <main id="main">
           <div className="wrap">{children}</div>
         </main>
         <footer className="site">

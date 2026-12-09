@@ -35,6 +35,11 @@ const nextConfig: NextConfig = {
           { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
         ],
       },
+      {
+        // example data changes rarely: browsers and Vercel's CDN may reuse it for a day, refreshing in the background
+        source: "/data/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800" }],
+      },
     ];
   },
 };

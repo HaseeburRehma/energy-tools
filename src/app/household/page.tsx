@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PageHead from "@/components/PageHead";
 import HouseholdTool from "./HouseholdTool";
 
 export const metadata: Metadata = {
@@ -9,11 +10,10 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <h1>Household: spot unusual days</h1>
-      <p className="lead">
-        Open a smart-meter export with dates and readings. For every day you get the use that was expected from
-        the week before, a range that 9 in 10 normal days fall inside, and the days that fell outside it.
-      </p>
+      <PageHead
+        title="Spot unusual days at home"
+        lead="Open a smart-meter export. For every day you see the use expected from the week before, a normal range that 9 in 10 ordinary days fall inside, and the days that fell outside it."
+      />
       <HouseholdTool />
     </>
   );

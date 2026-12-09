@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PageHead from "@/components/PageHead";
 import MeterTool from "./MeterTool";
 
 export const metadata: Metadata = {
@@ -9,12 +10,10 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <h1>Meter check: find bad readings</h1>
-      <p className="lead">
-        Open hourly (or finer) readings from one electricity meter. The check finds negative readings, runs of zeros,
-        frozen values, one-hour spikes and stretches far from what the building usually uses, and says in plain words
-        what each one is and what to check first.
-      </p>
+      <PageHead
+        title="Find bad readings in meter data"
+        lead="Open hourly or finer readings from a building meter. The check finds zeros, frozen values, spikes and hours far from normal, and says in one sentence what each stretch looks like and what to check first."
+      />
       <MeterTool />
     </>
   );

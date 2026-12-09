@@ -20,6 +20,11 @@ export default function About() {
         talk to this site itself, and only to load its own example data, so a file you open cannot be sent elsewhere.
         Close the tab and it is gone.
       </p>
+      <p>
+        The solar tool remembers what you typed in this browser&apos;s own storage, so a reload does not lose it.
+        It never leaves the device, and &quot;Reset to example values&quot; removes it. The household and meter
+        tools keep nothing.
+      </p>
       <h2>Where the methods come from</h2>
       <p>Each tool is a port of a public study. Automatic tests check that the website gives the same answers as the study&apos;s Python code on the same data.</p>
       <ul>
