@@ -45,10 +45,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               Everything is calculated in your browser. Files you open here are not uploaded or stored anywhere.{" "}
               <Link href="/about">How it works, sources and privacy</Link>.
             </p>
-            <p>
-              Made by Haseeb Ur Rehman, with help from an AI assistant (Claude). Based on three open studies on{" "}
-              <a href="https://github.com/HaseeburRehma">GitHub</a>. Free to use; no warranty.
-            </p>
           </div>
         </footer>
       </body>

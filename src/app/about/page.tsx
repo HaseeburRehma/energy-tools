@@ -46,10 +46,6 @@ export default function About() {
         prices and tariffs that change; get a real quote before buying. The Urdu text on the solar tool is a first
         draft; where it differs from the English, the English is correct.
       </p>
-      <h2>Who made this</h2>
-      <p>
-        Haseeb Ur Rehman, with help from an AI assistant (Claude) for code and writing. The site&apos;s own code is open source (MIT licence).
-      </p>
     </>
   );
 }
