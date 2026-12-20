@@ -325,6 +325,7 @@ export default function SolarTool() {
                   {best && Pick({ r: best, tag: t.best, top: true })}
                   {cheap && cheap.name !== best?.name && Pick({ r: cheap, tag: t.cheapest })}
                   {!cheap && <p className="muted small">{t.noneCovers}</p>}
+                  <p className="small">{t.realHomes}</p>
                   <a className="all" href="#results">{t.seeAll}</a>
                 </div>
               )}
@@ -341,6 +342,7 @@ export default function SolarTool() {
             {out && result && (
               <>
                 <p className="muted">{t.resultsNote} {t.baselineBill(rs(out.baseBill))}</p>
+                <p className="note warn">{t.realHomes}</p>
                 <div className="tablewrap">
                   <table className="stack">
                     <thead>
@@ -400,7 +402,7 @@ export default function SolarTool() {
               <p><b>Value:</b> the yearly saving (worst of five weather years) over 25 years, panels losing 0.5% a year, the battery replaced every 10 years at Rs 55,000 per kWh and the inverter in year 12 at Rs 150,000, discounted at the rate you choose. &quot;Pays back in&quot; is the first year the discounted total turns positive and stays positive. Lit outage hours have no price here, so the value of backup is understated.</p>
               <p><b>Limits:</b> one daily shape all year; the same outage hours every day; no unscheduled outages; no shading or dust; no inverter standby use (about 30–60 W); prices are late-2026 dealer quotes and change quickly. The feeder list covers Rawalpindi City &amp; Cantt only. Check a real quote before you buy. This is not financial advice.</p>
               <p>Your entries are kept in this browser&apos;s storage so a reload does not lose them; &quot;Reset to example values&quot; removes them. Nothing is sent anywhere.</p>
-              <p>Study: <a href="https://github.com/HaseeburRehma/solar-battery-sizing/tree/858cb9a85b52dc4cedbc4c74e5cf518d220c372d">solar-battery-sizing</a> (code, sources and full results). Load-shedding schedule: iesco.com.pk. Solar data: PVGIS © European Union.</p>
+              <p>Study: <a href="https://github.com/HaseeburRehma/solar-battery-sizing/tree/5efee2fb8cf4cdac3a0f28c022566ba05dcd8e40">solar-battery-sizing</a> (code, sources and full results). Load-shedding schedule: iesco.com.pk. Solar data: PVGIS © European Union.</p>
             </details>
           </section>
 

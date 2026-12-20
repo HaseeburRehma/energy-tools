@@ -6,7 +6,7 @@ export const metadata: Metadata = {
 };
 
 const H = "https://github.com/HaseeburRehma/household-energy-forecast/tree/99866df23e8604102bd8e6e0b8b9ff59ad9c9a1e";
-const S = "https://github.com/HaseeburRehma/solar-battery-sizing/tree/858cb9a85b52dc4cedbc4c74e5cf518d220c372d";
+const S = "https://github.com/HaseeburRehma/solar-battery-sizing/tree/5efee2fb8cf4cdac3a0f28c022566ba05dcd8e40";
 const M = "https://github.com/HaseeburRehma/meter-data-quality/tree/523c8364b05c9f0a7f1c203903ebb892c183b7d7";
 
 export default function About() {
